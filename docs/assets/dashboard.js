@@ -394,6 +394,7 @@
     else if (s.material && s.subject === 'maths') box.append(el('span', 'ca-mtext', s.material));
     if (s.rec_url) { const a = el('a', 'ca-mlink rec', t('m_rec')); a.href = s.rec_url; a.target = '_blank'; a.rel = 'noopener'; a.title = s.rec_title || ''; box.append(a); }
     else if (s.recording === 'yes' && s.subject !== 'maths') box.append(el('span', 'ca-mtext rec', t('m_rec_meet')));
+    if (s.extra_url) { const a = el('a', 'ca-mlink extra', s.extra_title || t('m_extra')); a.href = s.extra_url; a.target = '_blank'; a.rel = 'noopener'; box.append(a); }
     if (!box.childNodes.length) box.append(el('span', 'ca-empty', t('m_none')));
     return box;
   }
