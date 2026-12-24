@@ -95,7 +95,8 @@ def week_start(iso):
 def read_log(path, subject, tutor_default):
     wb = openpyxl.load_workbook(path, data_only=True)
     ws = wb["Class Log"]
-    rows = list(ws.iter_rows(values_only=True))
+    cells = list(ws.iter_rows())
+    rows = [[c.value for c in r] for r in cells]
     header = [norm(c) for c in rows[0]]
     idx = {h: i for i, h in enumerate(header) if h}
 
@@ -105,8 +106,31 @@ def read_log(path, subject, tutor_default):
                 return row[idx[n]]
         return None
 
+    def href(ri, *names):
+        """The hyperlink attached to a cell (the tutors paste links as linked text, so the value alone is just a label)."""
+        for n in names:
+            if n in idx and idx[n] < len(cells[ri]):
+                c = cells[ri][idx[n]]
+                if c.hyperlink and c.hyperlink.target:
+                    return c.hyperlink.target
+                v = c.value
+                if isinstance(v, str) and v.strip().startswith("http"):
+                    return v.strip()
+        return None
+
+    def extra_link(ri):
+        """Any other linked cell in the row (e.g. the Econ tutor links a Google Form 'Quiz' in a spare column)."""
+        used = {idx.get(n) for n in ("Link lecture notes", "Recording link", "Feedback")}
+        for ci, c in enumerate(cells[ri]):
+            if ci in used or not (c.hyperlink and c.hyperlink.target):
+                continue
+            label = norm(c.value)
+            if label and len(label) <= 40:
+                return {"extra_url": c.hyperlink.target, "extra_title": label}
+        return {"extra_url": None, "extra_title": None}
+
     sessions, feedback, unlogged = [], [], []
-    for r in rows[1:]:
+    for ri, r in enumerate(rows[1:], start=1):
         date = col(r, "Date")
         content = norm(col(r, "Lesson content"))
         fb = norm(col(r, "Feedback"))
@@ -134,6 +158,11 @@ def read_log(path, subject, tutor_default):
             "content": content, "material": rec, "rec_name": rec_name,
             "recording": "yes" if has_rec else "no",
             "status": norm(col(r, "Status")),
+            # links pasted into the sheet itself win over the Drive index
+            "note_url": href(ri, "Link lecture notes") if "Link lecture notes" in idx else None,
+            # Maths: the recording's name in Feedback is itself linked; Econ: a short linked Feedback is a quiz form
+            "rec_url": href(ri, "Recording link") or (href(ri, "Feedback") if rec_name and "Link lecture notes" in idx else None),
+            **extra_link(ri),
         })
     return sessions, feedback, unlogged
 
@@ -249,7 +278,10 @@ def link_materials(sessions, index):
     for s in sessions:
         for field, kind, out in (("material", "notes", "note"), ("rec_name", "recording", "rec")):
             text = s.get(field)
-            s[out + "_url"] = None; s[out + "_title"] = None
+            s.setdefault(out + "_url", None); s[out + "_title"] = None
+            if s[out + "_url"]:  # already linked from the sheet
+                s[out + "_title"] = text
+                continue
             if not text:
                 continue
             cands = [f for f in files if f["subject"] == s["subject"] and f["kind"] == kind]
