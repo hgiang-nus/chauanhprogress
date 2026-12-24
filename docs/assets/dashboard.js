@@ -1,8 +1,10 @@
-/* Châu Anh Progress — static dashboard. Loads data/*.json (written by build.py) and renders every section. */
+/* Châu Anh Progress — app core: loads data/*.json (written by build.py), handles tabs + language, renders the Overall tab.
+   The subject tabs are rendered by study.js (window.caStudy) and the weekly test by quiz.js (window.caQuiz). */
 (() => {
-  const FILES = ['sessions', 'weekly', 'syllabus', 'timeline', 'materials', 'observations', 'plan', 'evaluation', 'meta'];
+  const FILES = ['sessions', 'weekly', 'syllabus', 'timeline', 'materials', 'observations', 'plan', 'evaluation', 'meta', 'feedback_notes'];
   const SUBJECTS = ['maths', 'econ', 'business'];
-  const SPECIAL = new Set(['review', 'skills', 'diagnostic', 'assessment', 'other']);
+  const TABS = ['business', 'maths', 'econ', 'overall'];
+  const SPECIAL = new Set(['review', 'skills', 'diagnostic', 'assessment', 'other', 'sat']);
   const unitLabel = (s) => (SPECIAL.has(s.unit) ? '' : (window.caLang === 'vi' ? s.unit_vi : s.unit_en));
   // Exams in display order. `dashed` marks the SAT line, which is derived from the same Maths sessions.
   const EXAMS = [
@@ -12,6 +14,7 @@
     { id: 'sat_math', subject: 'maths', tile: 't_sat', title: 'h_sat', note: 'n_sat', field: 'coverage', pace: false, dashed: true },
   ];
   const D = {};
+  let tab = 'overall';
   let logFilter = 'all';
   const T = () => window.caT[window.caLang];
   const t = (k) => T()[k] ?? k;
@@ -34,7 +37,8 @@
   };
   const subjName = (s) => (SUBJECTS.includes(s) ? t(s) : t('both'));
   const pill = (cls, text) => { const el = document.createElement('span'); el.className = 'ca-pill ' + cls; el.textContent = text; return el; };
-  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
+  const html = (tag, cls, markup) => { const e = el(tag, cls); e.innerHTML = markup; return e; }; // authored content only (content/*.js, data files)
   const frag = (...nodes) => { const f = document.createDocumentFragment(); f.append(...nodes); return f; };
 
   // ---- derived figures --------------------------------------------------
@@ -53,7 +57,7 @@
     out.all_sessions = D.sessions.length;
     out.all_hours = Math.round(D.sessions.reduce((a, s) => a + Number(s.hours || 0), 0) * 10) / 10;
     out.weeks = new Set(D.sessions.map((s) => s.week)).size;
-    // the Maths log counts as stale when its last entry is more than 3 weeks before the latest entry of any log
+    // a log counts as stale when its last entry is more than 3 weeks before the latest entry of any log
     out.maths_stale = out.maths_last && out.last && (new Date(out.last) - new Date(out.maths_last)) / 864e5 > 21;
     return out;
   }
@@ -69,7 +73,6 @@
     out.business_taught = share('business_igcse', 'coverage');
     return out;
   }
-  // Topics still to teach for one exam: [{row, left}] with `left` in percentage points of the exam
   function remaining(exam) {
     const rows = D.syllabus.filter((r) => r.exam === exam);
     const w = rows.reduce((a, r) => a + Number(r.weight), 0);
@@ -98,7 +101,7 @@
     return `${t('exam_on')}: ${parts.join(' · ')} (${tail})`;
   }
 
-  // ---- header & tiles -----------------------------------------------------
+  // ---- header, tabs, labels -----------------------------------------------
   function applyLabels() {
     document.documentElement.lang = window.caLang;
     document.querySelectorAll('[data-t]').forEach((e) => { const v = T()[e.dataset.t]; if (typeof v === 'string') e.textContent = v; });
@@ -106,6 +109,26 @@
     document.getElementById('ca-sub').textContent = t('sub');
     document.getElementById('ca-lang-vi').setAttribute('aria-pressed', String(window.caLang === 'vi'));
     document.getElementById('ca-lang-en').setAttribute('aria-pressed', String(window.caLang === 'en'));
+    document.title = t('title');
+  }
+  function showTab(next, push) {
+    if (!TABS.includes(next)) next = 'overall';
+    tab = next;
+    document.querySelectorAll('.ca-tabbtn').forEach((b) => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll('.ca-tab').forEach((p) => { p.hidden = p.id !== 'tab-' + tab; });
+    if (push !== false) writeHash();
+    if (tab === 'overall' && D.sessions) redraw(); // charts drawn while hidden have no width
+    window.scrollTo({ top: 0 });
+  }
+  function writeHash() {
+    const h = '#' + tab + (window.caLang === 'en' ? '/en' : '');
+    if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h);
+  }
+  function readHash() {
+    const parts = location.hash.replace(/^#/, '').split('/').filter(Boolean);
+    let lang = window.caLang, tb = tab;
+    for (const p of parts) { if (p === 'en' || p === 'vi') lang = p; else if (TABS.includes(p)) tb = p; }
+    return { lang, tab: tb };
   }
 
   function fillTiles() {
@@ -126,14 +149,12 @@
       const v = cov[e.id];
       const tile = el('div', 'ca-tile ca-' + e.subject);
       tile.append(el('span', 'ca-k', t(e.tile)));
-      const val = el('span', 'ca-v', pct(v));
-      tile.append(val);
+      tile.append(el('span', 'ca-v', pct(v)));
       const meter = el('div', 'ca-meter'); const fill = el('div', 'ca-mfill' + (e.field === 'prepared' ? ' prepared' : '')); fill.style.width = (v * 100) + '%'; meter.append(fill); tile.append(meter);
       const d1 = e.field === 'prepared' ? t('d_bus_prepared') : `${pct(1 - v)} ${t('remaining')} · ${D.sessions.filter((s) => s.subject === e.subject).length} ${t('sessions')}`;
       tile.append(el('span', 'ca-d', d1), el('span', 'ca-d ca-exam-date', examDateText(e.id)));
       box.append(tile);
     }
-
     document.getElementById('ca-take').textContent = T().take(
       { ...tot, last_long: fmtDate(tot.last, true), maths_last_long: fmtDate(tot.maths_last, true) },
       { maths_p1: pct(cov.maths_p1), econ_igcse: pct(cov.econ_igcse), sat_math: pct(cov.sat_math), business_prepared: pct(cov.business_prepared) });
@@ -141,7 +162,7 @@
     document.getElementById('ca-updated').textContent = gen ? gen.toLocaleString(window.caLang === 'vi' ? 'vi-VN' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
   }
 
-  // ---- part 1: coverage timeline ----------------------------------------------
+  // ---- overall: coverage timeline ----------------------------------------------
   function timelineSeries() {
     const col = color();
     return EXAMS.filter((e) => D.timeline.some((r) => r.exam === e.id && Number(r.coverage) > 0)).map((e) => ({
@@ -149,7 +170,6 @@
       rows: D.timeline.filter((r) => r.exam === e.id).map((r) => ({ week: r.week, date: new Date(r.week + 'T00:00:00Z'), v: Number(r.coverage), sessions: Number(r.sessions) })),
     }));
   }
-
   function drawTimeline() {
     const box = document.getElementById('ca-timeline'), legend = document.getElementById('ca-tl-legend');
     box.replaceChildren(); legend.replaceChildren(); box.classList.remove('ca-skel');
@@ -161,7 +181,7 @@
     }
     const weeks = series[0].rows.map((r) => r.date);
     const width = Math.max(box.clientWidth || 600, 320), height = 280;
-    const short = width < 720; // narrow screens: label the line ends with the value only, the legend carries the names
+    const short = width < 720;
     const m = { top: 16, right: short ? 52 : Math.min(160, Math.max(100, width * 0.2)), bottom: 36, left: 40 };
     const x = d3.scaleUtc(d3.extent(weeks), [m.left, width - m.right]);
     const y = d3.scaleLinear([0, 1], [height - m.bottom, m.top]);
@@ -174,14 +194,12 @@
     for (const s of series) {
       svg.append('path').attr('d', line(s.rows)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('stroke-dasharray', s.dashed ? '6 4' : null);
     }
-    // end markers and direct labels, nudged apart when they collide
     const ends = series.map((s) => ({ s, r: s.rows[s.rows.length - 1] })).map((e) => ({ ...e, ly: y(e.r.v) })).sort((a, b) => a.ly - b.ly);
     for (let i = 1; i < ends.length; i++) if (ends[i].ly - ends[i - 1].ly < 15) ends[i].ly = ends[i - 1].ly + 15;
     for (const e of ends) {
       svg.append('circle').attr('cx', x(e.r.date)).attr('cy', y(e.r.v)).attr('r', 4.5).attr('fill', e.s.color).attr('stroke', css('--panel')).attr('stroke-width', 2);
       svg.append('text').attr('x', x(e.r.date) + 10).attr('y', e.ly).attr('dy', '0.32em').attr('fill', css('--fg')).attr('font-size', 12).attr('font-weight', 600).text(short ? pct(e.r.v) : `${e.s.label} ${pct(e.r.v)}`);
     }
-    // hover: crosshair + tooltip
     const cross = svg.append('line').attr('y1', m.top).attr('y2', height - m.bottom).attr('stroke', css('--axis')).attr('stroke-width', 1).style('display', 'none');
     const dots = svg.append('g').style('display', 'none');
     dots.selectAll('circle').data(series).join('circle').attr('r', 4).attr('fill', (s) => s.color).attr('stroke', css('--panel')).attr('stroke-width', 2);
@@ -202,8 +220,6 @@
       const left = Math.min(Math.max(x(w) * scale + 12, 0), box.clientWidth - tip.offsetWidth - 4);
       tip.style.left = left + 'px'; tip.style.top = Math.max(0, ev.offsetY - tip.offsetHeight - 12) + 'px';
     }).on('pointerleave', () => { tip.hidden = true; cross.style('display', 'none'); dots.style('display', 'none'); });
-
-    // table twin
     const table = document.getElementById('ca-tl-table');
     const th = el('tr'); th.append(el('th', null, t('week')));
     for (const s of series) th.append(el('th', 'ca-num', s.label));
@@ -215,7 +231,7 @@
     });
   }
 
-  // ---- part 1: one card per exam ---------------------------------------------
+  // ---- overall: one card per exam ---------------------------------------------
   function examCard(e) {
     const cov = share(e.id, e.field);
     const rows = D.syllabus.filter((r) => r.exam === e.id);
@@ -226,7 +242,6 @@
     const bar = el('div', 'ca-bar');
     for (const r of rows) { const seg = el('div', 'ca-seg ' + r.status); seg.style.width = (Number(r.weight) / total * 100) + '%'; seg.title = `${name(r)} · ${Number(r.weight)}%`; bar.append(seg); }
     card.append(bar);
-    // what is still missing
     const left = remaining(e.id).filter((x) => x.row.status !== 'prepared' || e.field === 'coverage');
     const leftBox = el('div', 'ca-left');
     if (!left.length) leftBox.append(el('span', 'ca-left-l', t('left_none')));
@@ -242,7 +257,6 @@
         card.append(el('p', 'ca-pace', stale ? fmt('pace_stale', { p: num(Math.round(p.perWeek * 1000) / 10), d: fmtDate(tot.maths_last, true) }) : fmt('pace', { p: num(Math.round(p.perWeek * 1000) / 10), n: p.weeksLeft })));
       }
     }
-    // unit list with subtopic checklist
     card.append(el('h4', 'ca-h4', t('units_h')));
     const ul = el('ul', 'ca-units');
     for (const r of rows) {
@@ -281,7 +295,6 @@
     const box = document.getElementById('ca-exam-cards'); box.replaceChildren();
     for (const e of EXAMS) box.append(examCard(e));
   }
-
   function fillPlan() {
     const tb = document.querySelector('#ca-plantable tbody');
     tb.replaceChildren();
@@ -294,7 +307,7 @@
     }
   }
 
-  // ---- part 2: weeks and sessions -------------------------------------------
+  // ---- overall: weeks and sessions -------------------------------------------
   function drawWeekChart() {
     const box = document.getElementById('ca-weekchart');
     box.replaceChildren(); box.classList.remove('ca-skel');
@@ -328,7 +341,6 @@
       tip.style.left = px + 'px'; tip.style.top = Math.max(0, ev.offsetY - tip.offsetHeight - 10) + 'px';
     }).on('pointerleave', () => { tip.hidden = true; });
   }
-
   function lessonList(sessions) {
     const ul = el('ul', 'ca-lessons');
     for (const s of sessions) {
@@ -340,7 +352,6 @@
     }
     return ul;
   }
-
   function fillWeekTable() {
     const tb = document.querySelector('#ca-weektable tbody');
     tb.replaceChildren();
@@ -358,7 +369,6 @@
       tb.append(tr);
     }
   }
-
   function fillLog() {
     const bar = document.getElementById('ca-log-filter'); bar.replaceChildren();
     for (const f of ['all', ...SUBJECTS]) {
@@ -371,13 +381,24 @@
       const tr = el('tr');
       const sub = el('td'); sub.append(pill(s.subject, subjName(s.subject)));
       const kind = el('td'); kind.append(pill('kind ' + s.kind, t(s.kind)));
+      const mat = el('td', 'ca-matcell'); mat.append(materialLinks(s));
       tr.append(el('td', 'ca-wk', fmtDate(s.date, true)), sub, el('td', 'ca-topic', s.content), el('td', unitLabel(s) ? null : 'ca-empty', unitLabel(s) || t('none')), kind,
-        el('td', 'ca-num', s.hours ? num(Number(s.hours)) : '—'), el('td', 'ca-rec ' + s.recording, s.recording === 'yes' ? t('rec_yes') : t('rec_no')));
+        el('td', 'ca-num', s.hours ? num(Number(s.hours)) : '—'), mat);
       tb.append(tr);
     }
   }
+  // note / recording links for one session (Drive when indexed, otherwise the text the tutor typed)
+  function materialLinks(s) {
+    const box = el('span', 'ca-mlinks');
+    if (s.note_url) { const a = el('a', 'ca-mlink note', t('m_note')); a.href = s.note_url; a.target = '_blank'; a.rel = 'noopener'; a.title = s.note_title || ''; box.append(a); }
+    else if (s.material && s.subject === 'maths') box.append(el('span', 'ca-mtext', s.material));
+    if (s.rec_url) { const a = el('a', 'ca-mlink rec', t('m_rec')); a.href = s.rec_url; a.target = '_blank'; a.rel = 'noopener'; a.title = s.rec_title || ''; box.append(a); }
+    else if (s.recording === 'yes' && s.subject !== 'maths') box.append(el('span', 'ca-mtext rec', t('m_rec_meet')));
+    if (!box.childNodes.length) box.append(el('span', 'ca-empty', t('m_none')));
+    return box;
+  }
 
-  // ---- part 3: observations ---------------------------------------------------
+  // ---- overall: observations ---------------------------------------------------
   function obsItem(o) {
     const lang = window.caLang;
     const li = el('li', 'ca-oitem');
@@ -422,24 +443,65 @@
       box.append(row);
     }
   }
+  // self-marked weekly tests (quiz.js keeps them in localStorage) summarised on the Overall tab
+  function fillTestScores() {
+    const box = document.getElementById('ca-testscores'); if (!box || !window.caQuiz) return;
+    box.replaceChildren();
+    let any = false;
+    for (const sub of ['maths', 'econ']) {
+      const hist = window.caQuiz.history(sub);
+      if (!hist.length) continue;
+      any = true;
+      const card = el('div', 'ca-tscard ca-' + sub);
+      const last = hist[hist.length - 1];
+      const best = Math.max(...hist.map((h) => h.score / h.max));
+      const avg = hist.reduce((a, h) => a + h.score / h.max, 0) / hist.length;
+      card.append(el('div', 'ca-k', subjName(sub)), el('div', 'ca-v', pct(last.score / last.max)),
+        el('div', 'ca-d', `${t('ts_last')} ${fmtDate(last.date, true)} · ${t('ts_week')} ${fmtDate(last.week)} · ${last.score}/${last.max}`),
+        el('div', 'ca-d', `${hist.length} ${t('ts_tests')} · ${t('ts_avg')} ${pct(avg)} · ${t('ts_best')} ${pct(best)}`));
+      card.append(window.caQuiz.historyBars(hist));
+      box.append(card);
+    }
+    if (!any) box.append(el('p', 'ca-note', t('ts_none')));
+  }
+
+  // ---- gateway strip on the Overall tab: where each subject is right now -------------------
+  function fillGateway() {
+    const box = document.getElementById('ca-gateway'); if (!box || !window.caStudy) return;
+    box.replaceChildren();
+    for (const sub of ['maths', 'econ', 'business']) box.append(window.caStudy.gatewayCard(sub));
+  }
 
   function render() {
     applyLabels();
     if (!D.sessions) return;
-    fillTiles(); drawTimeline(); fillExamCards(); fillPlan(); drawWeekChart(); fillWeekTable(); fillLog(); fillObservations(); fillAssessments(); fillEvaluation();
+    fillTiles(); fillGateway(); drawTimeline(); fillExamCards(); fillPlan(); drawWeekChart(); fillWeekTable(); fillLog(); fillObservations(); fillAssessments(); fillEvaluation(); fillTestScores();
+    if (window.caStudy) { window.caStudy.render('maths'); window.caStudy.render('econ'); window.caStudy.renderBusiness(); }
+    showTab(tab, false);
   }
+  const redraw = () => { if (D.sessions && tab === 'overall') { drawTimeline(); drawWeekChart(); } };
 
-  document.getElementById('ca-lang-vi').addEventListener('click', () => { window.caLang = 'vi'; history.replaceState(null, '', location.pathname + location.search); render(); });
-  document.getElementById('ca-lang-en').addEventListener('click', () => { window.caLang = 'en'; history.replaceState(null, '', location.pathname + location.search + '#en'); render(); });
+  // shared helpers for study.js / quiz.js
+  window.caApp = { D, SUBJECTS, SPECIAL, t, fmt, fmtDate, fmtMonth, el, html, pill, frag, name, subjName, num, pct, share, examDates, examDateText, unitLabel, materialLinks, lessonList, totals,
+    lang: () => window.caLang, go: (tb) => showTab(tb), refreshScores: fillTestScores };
+
+  document.getElementById('ca-lang-vi').addEventListener('click', () => { window.caLang = 'vi'; writeHash(); render(); });
+  document.getElementById('ca-lang-en').addEventListener('click', () => { window.caLang = 'en'; writeHash(); render(); });
   document.getElementById('ca-print').addEventListener('click', () => window.print());
+  document.querySelectorAll('.ca-tabbtn').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  document.querySelector('.ca-tabs').addEventListener('keydown', (ev) => {
+    if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+    const i = TABS.indexOf(tab); const nx = TABS[(i + (ev.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
+    showTab(nx); document.querySelector(`.ca-tabbtn[data-tab="${nx}"]`).focus();
+  });
+  window.addEventListener('hashchange', () => { const h = readHash(); const langChanged = h.lang !== window.caLang; window.caLang = h.lang; if (langChanged) render(); else showTab(h.tab, false); });
   let raf = null;
-  const redraw = () => { if (D.sessions) { drawTimeline(); drawWeekChart(); } };
   window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(redraw); });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
   window.addEventListener('beforeprint', redraw); window.addEventListener('afterprint', redraw);
 
-  if (location.hash === '#en') window.caLang = 'en'; // open the English version directly: …/#en
-  applyLabels();
+  const init = readHash(); window.caLang = init.lang; tab = init.tab; // …/#maths, …/#econ/en, legacy …/#en
+  applyLabels(); showTab(tab, false);
   Promise.all(FILES.map((f) => fetch(`data/${f}.json`, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }).then((j) => { D[f] = j; })))
     .then(render)
     .catch((e) => {

@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-21T04:39+00:00",
+"generated": "2026-12-24T07:32+00:00",
 "student": "Châu Anh",
 "exams": {
 "maths_p1": {
@@ -32,6 +32,75 @@
 "dates": []
 }
 },
+"links": {
+"maths": {
+"log": "https://drive.google.com/file/d/1fONPp9UchLrHJLSWq6imyZWqlm0UcNYH/view",
+"hub": null
+},
+"econ": {
+"log": "https://drive.google.com/file/d/1ma6ljFKr3BCzlE8rY-bosBwi-Lonl9__/view",
+"hub": null
+},
+"business": {
+"log": null,
+"hub": "https://hgiang-nus.github.io/icgse/"
+}
+},
+"unlogged": [
+{
+"subject": "econ",
+"date": "2026-12-05",
+"hours": 2.0
+},
+{
+"subject": "econ",
+"date": "2026-12-06",
+"hours": 2.0
+},
+{
+"subject": "econ",
+"date": "2026-12-13",
+"hours": 2.0
+}
+],
+"drive_folders": [
+{
+"subject": "maths",
+"kind": "notes",
+"title": "Maths · Lecture Notes (Drive folder)",
+"id": "1FrJmdfvxiFBhx5J0L-KroaFx9VM6pISu",
+"url": "https://drive.google.com/drive/folders/1FrJmdfvxiFBhx5J0L-KroaFx9VM6pISu"
+},
+{
+"subject": "maths",
+"kind": "recording",
+"title": "Maths · Recordings (Drive folder)",
+"id": "1HY3eIraF_CyTBHpbDHcdGg1UYWVmz_Fr",
+"url": "https://drive.google.com/drive/folders/1HY3eIraF_CyTBHpbDHcdGg1UYWVmz_Fr"
+},
+{
+"subject": "maths",
+"kind": "outline",
+"title": "A-Level Mathematics (CAIE) · course outline",
+"id": "1O2h9k-V4cu0iStM6Xy8VSg0OfulyLj3z0nhnjxTISsU",
+"url": "https://docs.google.com/document/d/1O2h9k-V4cu0iStM6Xy8VSg0OfulyLj3z0nhnjxTISsU/edit"
+},
+{
+"subject": "econ",
+"kind": "notes",
+"title": "Economics · [IGCSE] - Châu Anh (Drive folder: slides, quizzes, progress)",
+"id": "10w-0xZh0YaJOuJ4DXuAx-rjAZ9JPtyL4",
+"url": "https://drive.google.com/drive/folders/10w-0xZh0YaJOuJ4DXuAx-rjAZ9JPtyL4"
+},
+{
+"subject": "econ",
+"kind": "outline",
+"title": "IGCSE Economics Session Tracker (60-session plan, 2026 syllabus)",
+"id": "1Opdqvp3ELcnaskXIt3rBmlIKVxNLJeo1",
+"url": "https://drive.google.com/file/d/1Opdqvp3ELcnaskXIt3rBmlIKVxNLJeo1/view"
+}
+],
+"site_url": "https://hgiang-nus.github.io/chauanhprogress/",
 "subjects": {
 "maths": {
 "label_en": "Maths",
@@ -39,7 +108,8 @@
 "tutor": "Phat",
 "exam": "maths_p1",
 "log": "Payment_Maths.xlsx",
-"log_found": true
+"log_found": true,
+"log_mtime": "2026-12-24T07:32+00:00"
 },
 "econ": {
 "label_en": "Economics",
@@ -47,7 +117,8 @@
 "tutor": "Duy",
 "exam": "econ_igcse",
 "log": "Payment_Econs.xlsx",
-"log_found": true
+"log_found": true,
+"log_mtime": "2026-12-24T07:32+00:00"
 },
 "business": {
 "label_en": "Business",
@@ -55,8 +126,13 @@
 "tutor": "Giang / Duy",
 "exam": "business_igcse",
 "log": "Payment_Business.xlsx",
-"log_found": true
+"log_found": true,
+"log_mtime": "2026-12-24T07:32+00:00"
 }
 },
-"warnings": []
+"warnings": [
+"session logged without lesson content (econ, 2026-12-05, 2.0 h)",
+"session logged without lesson content (econ, 2026-12-06, 2.0 h)",
+"session logged without lesson content (econ, 2026-12-13, 2.0 h)"
+]
 }

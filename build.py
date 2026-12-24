@@ -27,12 +27,22 @@ OVERRIDES = {
     "Review session 1": "1", "Revision Midterm I": "review", "Midterm I": "assessment",
     "Review Microeconomics (part 1)": "review", "Review Microeconomics (part 2)": "review",
     "Review Midterm (part 1)": "review", "Writing Essay Correction": "skills",
+    # Maths, Aug–Dec 2026
+    "Algebraic identity": "P1.6", "Newton Triangular Expansion": "P1.6", "Sequence": "P1.6",
+    "Review Midterm I": "review", "Review Midterm II": "review", "Review Midterm III": "review",
+    "Review IGCSE I": "review", "Review IGCSE II": "review", "Ôn unit test transformations": "P1.2",
+    "Bonus: Circle Equation": "P1.3", "SAT Practice Test 5": "sat", "SAT Math": "sat",
+    "Motivation for integral / anti-derivative": "P1.8", "Derivative Review": "P1.7", "Anti-derivative general formula": "P1.8",
+    # Economics, Oct–Dec 2026
+    "Supply-side Policy": "4", "Supply-side Policy (Lesson)": "4",
 }
-KIND_RULES = [("assessment", r"midterm|quiz|entrance|test|kiểm tra|mock"),
-              ("skills", r"essay|correction|how marks|exam technique"),
-              ("review", r"review|revision|ôn")]
-SPECIAL_EN = {"review": "Review", "skills": "Exam skills", "diagnostic": "Diagnostic", "assessment": "Assessment", "other": "Other"}
-SPECIAL_VI = {"review": "Ôn tập", "skills": "Kỹ năng làm bài", "diagnostic": "Kiểm tra đầu vào", "assessment": "Kiểm tra", "other": "Khác"}
+# Order matters: "Review Midterm I" is a review session, "Midterm I" an assessment.
+KIND_RULES = [("review", r"review|revision|ôn|eot preparation|preparation \(|preparation -"),
+              ("assessment", r"midterm|quiz|entrance|test|kiểm tra|mock"),
+              ("skills", r"essay|correction|how marks|exam technique")]
+REVIEW_UNIT_RE = r"eot|end of term|exam preparation|preparation"
+SPECIAL_EN = {"review": "Review", "skills": "Exam skills", "diagnostic": "Diagnostic", "assessment": "Assessment", "other": "Other", "sat": "SAT practice"}
+SPECIAL_VI = {"review": "Ôn tập", "skills": "Kỹ năng làm bài", "diagnostic": "Kiểm tra đầu vào", "assessment": "Kiểm tra", "other": "Khác", "sat": "Luyện SAT"}
 KIND_VI = {"teach": "Bài mới", "review": "Ôn tập", "assessment": "Kiểm tra", "skills": "Kỹ năng làm bài"}
 
 # The academic plan agreed in June 2026 (Mentoring_Curriculum_Timeline.xlsx, sheet "Data & Econ"), extended by hand each month.
@@ -48,7 +58,7 @@ PLAN = [
     {"month": "2026-10", "subject": "business", "planned_en": "IGCSE Business 0450 revision: Units 1–5 decks, Paper 1 (6 Oct) and Paper 2 (16 Oct)", "planned_vi": "Ôn thi IGCSE Business 0450: bài giảng Unit 1–5, Paper 1 (6/10) và Paper 2 (16/10)"},
 ]
 # Verdicts are a mentor judgement, set by hand after reading the logs: ahead | on_plan | behind | unreported
-VERDICTS = {("2026-07", "maths"): "ahead", ("2026-08", "maths"): "ahead", ("2026-09", "maths"): "unreported", ("2026-10", "maths"): "unreported",
+VERDICTS = {("2026-07", "maths"): "ahead", ("2026-08", "maths"): "ahead", ("2026-09", "maths"): "ahead", ("2026-10", "maths"): "on_plan",
             ("2026-07", "econ"): "on_plan", ("2026-08", "econ"): "ahead", ("2026-09", "econ"): "ahead", ("2026-10", "econ"): "ahead",
             ("2026-10", "business"): "unreported"}
 
@@ -95,26 +105,37 @@ def read_log(path, subject, tutor_default):
                 return row[idx[n]]
         return None
 
-    sessions, feedback = [], []
+    sessions, feedback, unlogged = [], [], []
     for r in rows[1:]:
         date = col(r, "Date")
         content = norm(col(r, "Lesson content"))
         fb = norm(col(r, "Feedback"))
         if fb and len(fb) > 60:  # short strings in that column are recording names, not notes
-            feedback.append({"subject": subject, "date": date.date().isoformat() if isinstance(date, dt.datetime) else None, "text": fb})
-        if not isinstance(date, dt.datetime) or not content:
+            feedback.append({"subject": subject, "date": date.date().isoformat() if isinstance(date, dt.datetime) else None,
+                             "week": week_start(date.date().isoformat()) if isinstance(date, dt.datetime) else None, "text": fb})
+        if not isinstance(date, dt.datetime):
+            continue
+        if not content:  # a dated row with hours but no lesson content: the tutor has not filled it in yet
+            hrs = parse_hours(norm(col(r, "Time")), col(r, "Number of hours"))
+            if hrs or norm(col(r, "Time")):
+                unlogged.append({"subject": subject, "date": date.date().isoformat(), "hours": hrs})
             continue
         time_str = norm(col(r, "Time"))
         rec = norm(col(r, "Recording link", "Link lecture notes"))
+        has_rec = bool(rec) and not re.search(r"lỗi|không recording|mất pro", rec, re.I)
+        # the Maths log keeps lecture notes in the link column and the recording's file name in Feedback
+        rec_name = fb if (fb and len(fb) <= 60) else None
+        if "Link lecture notes" in idx:
+            has_rec = bool(rec_name)
         sessions.append({
             "subject": subject, "date": date.date().isoformat(), "week": week_start(date.date().isoformat()),
             "time": time_str, "hours": parse_hours(time_str, col(r, "Number of hours")),
             "tutor": norm(col(r, "Tutor", "Tutor name")) or tutor_default, "course": norm(col(r, "Student / Class")),
-            "content": content, "material": rec,
-            "recording": "yes" if rec and not re.search(r"lỗi|không recording|mất pro", rec, re.I) else "no",
+            "content": content, "material": rec, "rec_name": rec_name,
+            "recording": "yes" if has_rec else "no",
             "status": norm(col(r, "Status")),
         })
-    return sessions, feedback
+    return sessions, feedback, unlogged
 
 
 # ----------------------------------------------------------------------------- course hub (Business)
@@ -186,7 +207,59 @@ def unit_of(content, units):
     if re.search(r"syllabus|entrance quiz|quiz 60", c):
         return "diagnostic"
     hits = [u["id"] for u in units if any(k in c for k in u["keywords"])]
-    return hits[0] if hits else "other"
+    if hits:
+        return hits[0]
+    if re.search(r"\bsat\b", c):
+        return "sat"
+    if re.search(REVIEW_UNIT_RE, c) or kind_of(content) in ("review", "skills"):
+        return "review"
+    return "other"
+
+
+# ----------------------------------------------------------------------------- Drive materials
+MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+
+
+def md_key(text):
+    """'21 Aug', 'Aug 21', 'Oct 22.mp4', '20Jul', 'Oct 3-Chau_Anh…' → (8, 21) … ; None when no day-month is found."""
+    if not text:
+        return None
+    t = text.lower()
+    m = re.search(r"(\d{1,2})\s*([a-z]{3})", t) or re.search(r"([a-z]{3})\s*(\d{1,2})", t)
+    if not m:
+        return None
+    a, b = m.groups()
+    day, mon = (a, b) if a.isdigit() else (b, a)
+    return (MONTHS[mon], int(day)) if mon in MONTHS else None
+
+
+def norm_title(text):
+    return re.sub(r"\.(pdf|mp4|docx?)$", "", (text or "").strip().lower()).replace(" ", "")
+
+
+def drive_url(f):
+    if f.get("type") == "gdoc":
+        return f"https://docs.google.com/document/d/{f['id']}/edit"
+    return f"https://drive.google.com/file/d/{f['id']}/view"
+
+
+def link_materials(sessions, index):
+    """Attach note_url / rec_url to each session from drive_index.json: exact title first, then same day-month."""
+    files = index.get("files", [])
+    for s in sessions:
+        for field, kind, out in (("material", "notes", "note"), ("rec_name", "recording", "rec")):
+            text = s.get(field)
+            s[out + "_url"] = None; s[out + "_title"] = None
+            if not text:
+                continue
+            cands = [f for f in files if f["subject"] == s["subject"] and f["kind"] == kind]
+            hit = next((f for f in cands if norm_title(f["title"]) == norm_title(text)), None)
+            if not hit:
+                k = md_key(text)
+                hit = next((f for f in cands if k and md_key(f["title"]) == k), None)
+            if hit:
+                s[out + "_url"] = drive_url(hit); s[out + "_title"] = hit["title"]
+    return sessions
 
 
 # ----------------------------------------------------------------------------- main
@@ -200,13 +273,13 @@ def main():
     out_dir = os.path.join(HERE, cfg["out_dir"]); os.makedirs(out_dir, exist_ok=True)
     subjects = cfg["subjects"]
 
-    sessions, feedback, materials, warnings = [], [], [], []
+    sessions, feedback, materials, warnings, unlogged = [], [], [], [], []
     for sub, sc in subjects.items():
         path = os.path.join(HERE, sc["log"])
         if os.path.exists(path):
-            s, f = read_log(path, sub, sc["tutor"])
-            sessions += s; feedback += f
-            print(f"{sub}: {len(s)} sessions from {sc['log']}")
+            s, f, u = read_log(path, sub, sc["tutor"])
+            sessions += s; feedback += f; unlogged += u
+            print(f"{sub}: {len(s)} sessions from {sc['log']}" + (f" ({len(u)} dated rows without lesson content)" if u else ""))
         else:
             warnings.append(f"log not found for {sub}: {sc['log']}")
         if sc.get("course_hub") and os.path.exists(os.path.join(HERE, sc["course_hub"])):
@@ -224,9 +297,16 @@ def main():
                             prepared[uid][i] = True
             cmap[sub]["_prepared"] = prepared
             print(f"{sub}: {len(mats)} course decks from {sc['course_hub']} ({sum(m['status'] == 'ready' for m in mats)} ready)")
+    for u in unlogged:
+        warnings.append(f"session logged without lesson content ({u['subject']}, {u['date']}, {u['hours'] or '?'} h)")
     for w in warnings:
         print("WARNING:", w)
     sessions.sort(key=lambda s: (s["date"], s["subject"]))
+    index_path = os.path.join(HERE, cfg.get("materials_index", "drive_index.json"))
+    drive = json.load(open(index_path, encoding="utf-8")) if os.path.exists(index_path) else {"folders": [], "files": []}
+    link_materials(sessions, drive)
+    for i, s in enumerate(sessions):
+        s["id"] = f"{s['subject']}-{s['date']}-{i}"
 
     unit_index = {sub: {u["id"]: u for u in cmap[sub]["units"]} for sub in subjects}
     for s in sessions:
@@ -349,10 +429,15 @@ def main():
     exams = {}
     for sub, sc in subjects.items():
         exams[sc["exam"]] = {"subject": sub, "title": cmap[sub].get("exam", ""), "dates": cmap[sub].get("exam_dates", [])}
+    links = {sub: {"log": f"https://drive.google.com/file/d/{sc['drive_id']}/view" if sc.get("drive_id") else None,
+                   "hub": sc.get("course_hub_url")} for sub, sc in subjects.items()}
     exams["sat_math"] = {"subject": "maths", "title": cmap["maths"]["sat"].get("exam", ""), "dates": cmap["maths"]["sat"].get("exam_dates", [])}
-    meta = {"generated": dt.datetime.now().astimezone().isoformat(timespec="minutes"), "student": cfg["student"], "exams": exams,
+    meta = {"generated": dt.datetime.now().astimezone().isoformat(timespec="minutes"), "student": cfg["student"], "exams": exams, "links": links,
+            "unlogged": unlogged, "drive_folders": drive.get("folders", []), "site_url": cfg.get("site_url"),
             "subjects": {sub: {"label_en": sc["label_en"], "label_vi": sc["label_vi"], "tutor": sc["tutor"], "exam": sc["exam"], "log": os.path.basename(sc["log"]),
-                               "log_found": os.path.exists(os.path.join(HERE, sc["log"]))} for sub, sc in subjects.items()},
+                               "log_found": os.path.exists(os.path.join(HERE, sc["log"])),
+                               "log_mtime": dt.datetime.fromtimestamp(os.path.getmtime(os.path.join(HERE, sc["log"]))).astimezone().isoformat(timespec="minutes") if os.path.exists(os.path.join(HERE, sc["log"])) else None}
+                         for sub, sc in subjects.items()},
             "warnings": warnings}
 
     for name, rows in (("sessions", sessions), ("weekly", weekly_rows), ("syllabus", syllabus), ("timeline", timeline), ("materials", materials),
@@ -360,7 +445,7 @@ def main():
         with open(os.path.join(out_dir, f"{name}.json"), "w", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False, indent=0)
     with open(os.path.join(out_dir, "feedback_notes.json"), "w", encoding="utf-8") as f:
-        json.dump(feedback, f, ensure_ascii=False, indent=0)  # raw tutor notes, for maintaining observations.json
+        json.dump(feedback, f, ensure_ascii=False, indent=0)  # raw tutor notes (also shown on the subject tabs as the tutor's weekly note)
     print(f"wrote {out_dir}: {len(sessions)} sessions, {len(weekly_rows)} weekly rows, {len(syllabus)} syllabus rows, {len(timeline)} timeline rows, {len(materials)} materials")
     for w in warnings:
         print("WARNING:", w)

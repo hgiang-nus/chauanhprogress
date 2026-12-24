@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Châu Anh Progress</title>
-<meta name="description" content="Weekly learning progress of Châu Anh in A-Level Maths, IGCSE Economics and IGCSE Business, measured against the exam syllabuses and built from the tutors' class logs.">
+<title>Châu Anh · Cổng học tập</title>
+<meta name="description" content="Study gateway for Châu Anh: where each course is now, lesson notes and recordings, weekly progress tests and exam tips for A-Level Maths, IGCSE Economics and IGCSE Business, built from the tutors' class logs.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <script src="assets/d3.v7.9.0.min.js"></script>
 <link rel="icon" href="data:,">
@@ -14,7 +14,7 @@
 <div class="ca" id="top">
   <header class="ca-head">
     <div class="ca-head-main">
-      <p class="ca-eyebrow" data-t="eyebrow">Báo cáo tiến độ học tập</p>
+      <p class="ca-eyebrow" data-t="eyebrow_student">Cổng học tập của Châu Anh</p>
       <h1 id="ca-h1">Châu Anh</h1>
       <p class="ca-sub" id="ca-sub">Toán A-Level (thầy Phát) · Kinh tế IGCSE (thầy Duy) · Business IGCSE (cô Giang). Tổng hợp từ nhật ký lớp học, cập nhật hằng tuần.</p>
       <p class="ca-take" id="ca-take"><span class="ca-skel">—</span></p>
@@ -29,114 +29,138 @@
     </div>
   </header>
 
-  <section class="ca-kpis" id="summary" aria-label="Summary">
-    <h2 class="ca-kpi-h" data-t="k_ready">Phần đề thi đã được dạy</h2>
-    <div class="ca-tiles ca-tiles-exam" id="ca-exam-tiles"></div>
-    <h2 class="ca-kpi-h" data-t="k_hours">Thời lượng đã học</h2>
-    <div class="ca-tiles ca-tiles-hours">
-      <div class="ca-tile ca-maths"><span class="ca-k" data-t="t_maths_hours">Toán</span>
-        <span class="ca-v"><span data-f="totals.maths_hours" class="ca-skel">—</span><small><span data-t="hours_long">giờ</span> · <span data-f="totals.maths_sessions">—</span> <span data-t="sessions">buổi</span></small></span>
-        <span class="ca-d"><span data-t="from">từ</span> <span data-f="totals.maths_first">—</span> <span data-t="to">đến</span> <span data-f="totals.maths_last">—</span></span></div>
-      <div class="ca-tile ca-econ"><span class="ca-k" data-t="t_econ_hours">Kinh tế</span>
-        <span class="ca-v"><span data-f="totals.econ_hours" class="ca-skel">—</span><small><span data-t="hours_long">giờ</span> · <span data-f="totals.econ_sessions">—</span> <span data-t="sessions">buổi</span></small></span>
-        <span class="ca-d"><span data-t="from">từ</span> <span data-f="totals.econ_first">—</span> <span data-t="to">đến</span> <span data-f="totals.econ_last">—</span></span></div>
-      <div class="ca-tile ca-business"><span class="ca-k" data-t="t_business_hours">Business</span>
-        <span class="ca-v"><span data-f="totals.business_hours" class="ca-skel">—</span><small><span data-t="hours_long">giờ</span> · <span data-f="totals.business_sessions">—</span> <span data-t="sessions">buổi</span></small></span>
-        <span class="ca-d" id="ca-business-tile-note" data-t="d_business">chưa có nhật ký lớp</span></div>
-      <div class="ca-tile"><span class="ca-k" data-t="t_all">Tổng cộng</span>
-        <span class="ca-v"><span data-f="totals.all_hours" class="ca-skel">—</span><small><span data-t="hours_long">giờ</span> · <span data-f="totals.all_sessions">—</span> <span data-t="sessions">buổi</span></small></span>
-        <span class="ca-d"><span data-f="totals.weeks">—</span> <span data-t="d_all">tuần có buổi học</span></span></div>
-    </div>
-  </section>
+  <nav class="ca-tabs" role="tablist" aria-label="Sections">
+    <button type="button" class="ca-tabbtn ca-business" role="tab" data-tab="business" aria-selected="false" aria-controls="tab-business" tabindex="-1"><span class="ca-tabnum">1</span><span data-t="tab_business">Business</span></button>
+    <button type="button" class="ca-tabbtn ca-maths" role="tab" data-tab="maths" aria-selected="false" aria-controls="tab-maths" tabindex="-1"><span class="ca-tabnum">2</span><span data-t="tab_maths">Toán</span></button>
+    <button type="button" class="ca-tabbtn ca-econ" role="tab" data-tab="econ" aria-selected="false" aria-controls="tab-econ" tabindex="-1"><span class="ca-tabnum">3</span><span data-t="tab_econ">Kinh tế</span></button>
+    <button type="button" class="ca-tabbtn" role="tab" data-tab="overall" aria-selected="true" aria-controls="tab-overall" tabindex="0"><span class="ca-tabnum">4</span><span data-t="tab_overall">Tổng quan · KPI</span></button>
+  </nav>
 
-  <section id="exams">
-    <div class="ca-sec"><span class="ca-num"><span data-t="part">Phần</span> 1</span><h2 data-t="h_exams">Mức độ sẵn sàng cho kỳ thi</h2></div>
-    <p class="ca-lead" data-t="p_exams">Mỗi kỳ thi được chia theo chủ đề với tỉ trọng điểm ước tính. Phần này cho thấy nội dung đã dạy bám sát đề thi thật đến đâu: tăng lên theo tuần ra sao, còn thiếu những chủ đề nào và nặng bao nhiêu điểm.</p>
-
-    <div class="ca-card">
-      <div class="ca-cardhead"><h3 data-t="h_timeline">Phần đề thi đã được dạy, theo tuần</h3></div>
-      <p class="ca-note" data-t="n_timeline">Tỉ lệ điểm thi mà chủ đề tương ứng đã được dạy, cộng dồn theo tuần.</p>
-      <div class="ca-legend" id="ca-tl-legend"></div>
-      <div class="ca-chart ca-chart-line ca-skel" id="ca-timeline"></div>
-      <details class="ca-details"><summary data-t="table_view">Xem dạng bảng</summary>
-        <div class="ca-table-wrap"><table id="ca-tl-table"><thead></thead><tbody></tbody></table></div>
-      </details>
-    </div>
-
-    <p class="ca-barlegend" data-t="legend_bar">Đặc = đã dạy · Sọc = dạy một phần · Viền = có bài giảng, chưa dạy · Xám = chưa có</p>
-    <div class="ca-grid ca-grid-exams" id="ca-exam-cards"></div>
-
-    <div class="ca-card" id="plan">
-      <div class="ca-cardhead"><h3 data-t="h_plan">Kế hoạch tháng đã thống nhất so với thực tế</h3></div>
-      <p class="ca-note" data-t="n_plan">Kế hoạch học thuật thống nhất tháng 6/2026.</p>
-      <div class="ca-table-wrap">
-        <table id="ca-plantable">
-          <thead><tr><th data-t="month">Tháng</th><th data-t="subject">Môn</th><th data-t="planned">Kế hoạch</th><th data-t="actual">Thực tế dạy</th><th data-t="verdict">Đánh giá</th></tr></thead>
-          <tbody></tbody>
-        </table>
+  <div class="ca-tab" id="tab-business" role="tabpanel" hidden><div class="ca-study" id="study-business"></div></div>
+  <div class="ca-tab" id="tab-maths" role="tabpanel" hidden><div class="ca-study" id="study-maths"></div></div>
+  <div class="ca-tab" id="tab-econ" role="tabpanel" hidden><div class="ca-study" id="study-econ"></div></div>
+  <div class="ca-tab" id="tab-overall" role="tabpanel">
+    <section class="ca-kpis" id="summary" aria-label="Summary">
+      <h2 class="ca-kpi-h" data-t="gateway_h">Em đang học đến đâu</h2>
+      <div class="ca-gateway" id="ca-gateway"></div>
+      <h2 class="ca-kpi-h" data-t="k_ready">Phần đề thi đã được dạy</h2>
+      <div class="ca-tiles ca-tiles-exam" id="ca-exam-tiles"></div>
+      <h2 class="ca-kpi-h" data-t="k_hours">Thời lượng đã học</h2>
+      <div class="ca-tiles ca-tiles-hours">
+        <div class="ca-tile ca-maths"><span class="ca-k" data-t="t_maths_hours">Toán</span>
+          <span class="ca-v"><span data-f="totals.maths_hours" class="ca-skel">—</span><small><span data-t="hours_long">giờ</span> · <span data-f="totals.maths_sessions">—</span> <span data-t="sessions">buổi</span></small></span>
+          <span class="ca-d"><span data-t="from">từ</span> <span data-f="totals.maths_first">—</span> <span data-t="to">đến</span> <span data-f="totals.maths_last">—</span></span></div>
+        <div class="ca-tile ca-econ"><span class="ca-k" data-t="t_econ_hours">Kinh tế</span>
+          <span class="ca-v"><span data-f="totals.econ_hours" class="ca-skel">—</span><small><span data-t="hours_long">giờ</span> · <span data-f="totals.econ_sessions">—</span> <span data-t="sessions">buổi</span></small></span>
+          <span class="ca-d"><span data-t="from">từ</span> <span data-f="totals.econ_first">—</span> <span data-t="to">đến</span> <span data-f="totals.econ_last">—</span></span></div>
+        <div class="ca-tile ca-business"><span class="ca-k" data-t="t_business_hours">Business</span>
+          <span class="ca-v"><span data-f="totals.business_hours" class="ca-skel">—</span><small><span data-t="hours_long">giờ</span> · <span data-f="totals.business_sessions">—</span> <span data-t="sessions">buổi</span></small></span>
+          <span class="ca-d" id="ca-business-tile-note" data-t="d_business">chưa có nhật ký lớp</span></div>
+        <div class="ca-tile"><span class="ca-k" data-t="t_all">Tổng cộng</span>
+          <span class="ca-v"><span data-f="totals.all_hours" class="ca-skel">—</span><small><span data-t="hours_long">giờ</span> · <span data-f="totals.all_sessions">—</span> <span data-t="sessions">buổi</span></small></span>
+          <span class="ca-d"><span data-f="totals.weeks">—</span> <span data-t="d_all">tuần có buổi học</span></span></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="weekly">
-    <div class="ca-sec"><span class="ca-num"><span data-t="part">Phần</span> 2</span><h2 data-t="h_weekly">Mỗi tuần học gì</h2></div>
-    <p class="ca-lead" data-t="p_weekly">Số giờ học mỗi tuần theo môn, nội dung từng buổi và chương trong đề thi mà buổi đó thuộc về.</p>
-    <div class="ca-card">
-      <div class="ca-cardhead"><h3 data-t="h_weekchart">Giờ học mỗi tuần</h3></div>
-      <div class="ca-legend"><span><i class="ca-sw ca-sw-maths"></i><span data-t="maths">Toán</span></span><span><i class="ca-sw ca-sw-econ"></i><span data-t="econ">Kinh tế</span></span><span><i class="ca-sw ca-sw-business"></i><span data-t="business">Business</span></span></div>
-      <div class="ca-chart ca-skel" id="ca-weekchart"></div>
-    </div>
-    <div class="ca-card">
-      <div class="ca-cardhead"><h3 data-t="h_weektable">Nội dung theo tuần</h3></div>
-      <p class="ca-note" data-t="n_weektable">Tuần bắt đầu từ thứ Hai.</p>
-      <div class="ca-table-wrap">
-        <table id="ca-weektable">
-          <thead><tr>
-            <th data-t="week">Tuần</th>
-            <th class="ca-num" data-t="maths_s">Toán</th><th data-t="maths_topics">Nội dung Toán</th>
-            <th class="ca-num" data-t="econ_s">Kinh tế</th><th data-t="econ_topics">Nội dung Kinh tế</th>
-            <th class="ca-num" data-t="business_s">Business</th><th data-t="business_topics">Nội dung Business</th>
-          </tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="ca-card">
-      <div class="ca-cardhead"><h3 data-t="h_log">Nhật ký từng buổi</h3>
-        <div class="ca-filter" id="ca-log-filter" role="group"></div></div>
-      <p class="ca-note" data-t="n_log">Toàn bộ các buổi đã ghi, buổi gần nhất ở trên cùng.</p>
-      <div class="ca-table-wrap">
-        <table id="ca-logtable">
-          <thead><tr><th data-t="date">Ngày</th><th data-t="subject">Môn</th><th data-t="lesson">Bài học</th><th data-t="unit_col">Chương / chủ đề</th><th data-t="kind">Loại buổi</th><th class="ca-num" data-t="hrs">Giờ</th><th data-t="recording">Ghi hình</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+    <section id="exams">
+      <div class="ca-sec"><span class="ca-num"><span data-t="part">Phần</span> 1</span><h2 data-t="h_exams">Mức độ sẵn sàng cho kỳ thi</h2></div>
+      <p class="ca-lead" data-t="p_exams">Mỗi kỳ thi được chia theo chủ đề với tỉ trọng điểm ước tính. Phần này cho thấy nội dung đã dạy bám sát đề thi thật đến đâu: tăng lên theo tuần ra sao, còn thiếu những chủ đề nào và nặng bao nhiêu điểm.</p>
 
-  <section id="observations">
-    <div class="ca-sec"><span class="ca-num"><span data-t="part">Phần</span> 3</span><h2 data-t="h_obs">Điểm mạnh, điểm cần cải thiện và tiến bộ</h2></div>
-    <p class="ca-lead" data-t="p_obs">Tổng hợp từ nhận xét hằng tuần của các thầy cô và phiếu tự đánh giá của Châu Anh.</p>
-    <div class="ca-obs" id="ca-obs"></div>
-    <div class="ca-grid ca-grid-2">
-      <div class="ca-card" id="assessments">
-        <div class="ca-cardhead"><h3 data-t="h_assess">Các bài kiểm tra đã ghi nhận</h3></div>
-        <p class="ca-note" data-t="n_assess">Các buổi kiểm tra và ôn thi trong nhật ký.</p>
-        <div class="ca-table-wrap"><table id="ca-assess"><thead><tr><th data-t="date">Ngày</th><th data-t="subject">Môn</th><th data-t="lesson">Bài học</th><th data-t="score">Điểm</th></tr></thead><tbody></tbody></table></div>
+      <div class="ca-card">
+        <div class="ca-cardhead"><h3 data-t="h_timeline">Phần đề thi đã được dạy, theo tuần</h3></div>
+        <p class="ca-note" data-t="n_timeline">Tỉ lệ điểm thi mà chủ đề tương ứng đã được dạy, cộng dồn theo tuần.</p>
+        <div class="ca-legend" id="ca-tl-legend"></div>
+        <div class="ca-chart ca-chart-line ca-skel" id="ca-timeline"></div>
+        <details class="ca-details"><summary data-t="table_view">Xem dạng bảng</summary>
+          <div class="ca-table-wrap"><table id="ca-tl-table"><thead></thead><tbody></tbody></table></div>
+        </details>
       </div>
-      <div class="ca-card" id="evaluation">
-        <div class="ca-cardhead"><h3 data-t="h_eval">Châu Anh tự đánh giá lớp Toán</h3></div>
-        <p class="ca-note" data-t="n_eval">Phiếu khảo sát giữa kỳ ngày 26/7/2026, thang 5 điểm.</p>
-        <div class="ca-eval" id="ca-eval"></div>
+
+      <p class="ca-barlegend" data-t="legend_bar">Đặc = đã dạy · Sọc = dạy một phần · Viền = có bài giảng, chưa dạy · Xám = chưa có</p>
+      <div class="ca-grid ca-grid-exams" id="ca-exam-cards"></div>
+
+      <div class="ca-card" id="plan">
+        <div class="ca-cardhead"><h3 data-t="h_plan">Kế hoạch tháng đã thống nhất so với thực tế</h3></div>
+        <p class="ca-note" data-t="n_plan">Kế hoạch học thuật thống nhất tháng 6/2026.</p>
+        <div class="ca-table-wrap">
+          <table id="ca-plantable">
+            <thead><tr><th data-t="month">Tháng</th><th data-t="subject">Môn</th><th data-t="planned">Kế hoạch</th><th data-t="actual">Thực tế dạy</th><th data-t="verdict">Đánh giá</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="weekly">
+      <div class="ca-sec"><span class="ca-num"><span data-t="part">Phần</span> 2</span><h2 data-t="h_weekly">Mỗi tuần học gì</h2></div>
+      <p class="ca-lead" data-t="p_weekly">Số giờ học mỗi tuần theo môn, nội dung từng buổi và chương trong đề thi mà buổi đó thuộc về.</p>
+      <div class="ca-card">
+        <div class="ca-cardhead"><h3 data-t="h_weekchart">Giờ học mỗi tuần</h3></div>
+        <div class="ca-legend"><span><i class="ca-sw ca-sw-maths"></i><span data-t="maths">Toán</span></span><span><i class="ca-sw ca-sw-econ"></i><span data-t="econ">Kinh tế</span></span><span><i class="ca-sw ca-sw-business"></i><span data-t="business">Business</span></span></div>
+        <div class="ca-chart ca-skel" id="ca-weekchart"></div>
+      </div>
+      <div class="ca-card">
+        <div class="ca-cardhead"><h3 data-t="h_weektable">Nội dung theo tuần</h3></div>
+        <p class="ca-note" data-t="n_weektable">Tuần bắt đầu từ thứ Hai.</p>
+        <div class="ca-table-wrap">
+          <table id="ca-weektable">
+            <thead><tr>
+              <th data-t="week">Tuần</th>
+              <th class="ca-num" data-t="maths_s">Toán</th><th data-t="maths_topics">Nội dung Toán</th>
+              <th class="ca-num" data-t="econ_s">Kinh tế</th><th data-t="econ_topics">Nội dung Kinh tế</th>
+              <th class="ca-num" data-t="business_s">Business</th><th data-t="business_topics">Nội dung Business</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ca-card">
+        <div class="ca-cardhead"><h3 data-t="h_log">Nhật ký từng buổi</h3>
+          <div class="ca-filter" id="ca-log-filter" role="group"></div></div>
+        <p class="ca-note" data-t="n_log">Toàn bộ các buổi đã ghi, buổi gần nhất ở trên cùng.</p>
+        <div class="ca-table-wrap">
+          <table id="ca-logtable">
+            <thead><tr><th data-t="date">Ngày</th><th data-t="subject">Môn</th><th data-t="lesson">Bài học</th><th data-t="unit_col">Chương / chủ đề</th><th data-t="kind">Loại buổi</th><th class="ca-num" data-t="hrs">Giờ</th><th data-t="materials">Tài liệu</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="observations">
+      <div class="ca-sec"><span class="ca-num"><span data-t="part">Phần</span> 3</span><h2 data-t="h_obs">Điểm mạnh, điểm cần cải thiện và tiến bộ</h2></div>
+      <p class="ca-lead" data-t="p_obs">Tổng hợp từ nhận xét hằng tuần của các thầy cô và phiếu tự đánh giá của Châu Anh.</p>
+      <div class="ca-obs" id="ca-obs"></div>
+      <div class="ca-card" id="testscores">
+        <div class="ca-cardhead"><h3 data-t="ts_h">Kết quả bài kiểm tra tuần (tự làm)</h3></div>
+        <p class="ca-note" data-t="ts_note">Điểm các bài kiểm tra tiến độ Châu Anh làm trên trang này.</p>
+        <div class="ca-testscores" id="ca-testscores"></div>
+      </div>
+      <div class="ca-grid ca-grid-2">
+        <div class="ca-card" id="assessments">
+          <div class="ca-cardhead"><h3 data-t="h_assess">Các bài kiểm tra đã ghi nhận</h3></div>
+          <p class="ca-note" data-t="n_assess">Các buổi kiểm tra và ôn thi trong nhật ký.</p>
+          <div class="ca-table-wrap"><table id="ca-assess"><thead><tr><th data-t="date">Ngày</th><th data-t="subject">Môn</th><th data-t="lesson">Bài học</th><th data-t="score">Điểm</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="ca-card" id="evaluation">
+          <div class="ca-cardhead"><h3 data-t="h_eval">Châu Anh tự đánh giá lớp Toán</h3></div>
+          <p class="ca-note" data-t="n_eval">Phiếu khảo sát giữa kỳ ngày 26/7/2026, thang 5 điểm.</p>
+          <div class="ca-eval" id="ca-eval"></div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <footer class="ca-foot">
     <p data-t="f2">Tỉ trọng chủ đề trong đề thi là ước tính từ đề cương và các đề thi gần đây, không phải số liệu chính thức của Cambridge hay College Board. Báo cáo đo nội dung đã được dạy; kết quả bài kiểm tra sẽ được thêm khi các thầy cô báo cáo điểm.</p>
   </footer>
 </div>
 <script src="assets/i18n.js"></script>
+<script src="assets/content/maths.js"></script>
+<script src="assets/content/econ.js"></script>
+<script src="assets/content/business.js"></script>
+<script src="assets/quiz.js"></script>
+<script src="assets/study.js"></script>
 <script src="assets/dashboard.js"></script>
 </body>
 </html>
