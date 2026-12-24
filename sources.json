@@ -1,12 +1,14 @@
 {
- "_note": "Edit paths if you move files. Every log must have the standard 'Class Log' sheet (same template as Payment_Econs.xlsx). A missing log file is skipped with a warning, not an error.",
+ "_note": "Edit paths if you move files. Every log must have the standard 'Class Log' sheet (same template as Payment_Econs.xlsx). A missing log file is skipped with a warning, not an error. 'drive_id' is the Google Drive file ID of the live log the tutors edit (shared 'anyone with the link'); sync_logs.py downloads it into 'log' before each build.",
  "student": "Châu Anh",
+ "site_url": "https://hgiang-nus.github.io/chauanhprogress/",
  "subjects": {
   "maths": {
    "label_en": "Maths",
    "label_vi": "Toán",
    "tutor": "Phat",
    "log": "logs/Payment_Maths.xlsx",
+   "drive_id": "1fONPp9UchLrHJLSWq6imyZWqlm0UcNYH",
    "exam": "maths_p1"
   },
   "econ": {
@@ -14,6 +16,7 @@
    "label_vi": "Kinh tế",
    "tutor": "Duy",
    "log": "logs/Payment_Econs.xlsx",
+   "drive_id": "1ma6ljFKr3BCzlE8rY-bosBwi-Lonl9__",
    "exam": "econ_igcse"
   },
   "business": {
@@ -23,10 +26,11 @@
    "log": "logs/Payment_Business.xlsx",
    "exam": "business_igcse",
    "course_hub": "logs/business_hub_index.html",
-   "_hub_note": "Copy of index.html from the 'IGCSE Business: Road to A*' GitHub Pages site. Each session-card there becomes a row of the materials dataset (ready / coming soon) and feeds the 'prepared' status on the Business syllabus bar.",
-   "course_hub_base": "../",
-   "_hub_base_note": "Prefix for deck links on the dashboard. \"../\" when the dashboard sits in a sub-folder (e.g. progress/) of the Road-to-A* site; a full URL like \"https://<user>.github.io/<repo>/\" when it is a separate repo."
+   "_hub_note": "Copy of index.html from the 'IGCSE Business: Road to A*' GitHub Pages site (repo hgiang-nus/icgse). Each session-card there becomes a row of the materials dataset (ready / coming soon) and feeds the 'prepared' status on the Business syllabus bar.",
+   "course_hub_base": "https://hgiang-nus.github.io/icgse/",
+   "course_hub_url": "https://hgiang-nus.github.io/icgse/"
   }
  },
+ "materials_index": "drive_index.json",
  "out_dir": "docs/data"
 }

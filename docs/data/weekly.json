@@ -258,10 +258,10 @@
 {
 "week": "2026-08-24",
 "subject": "maths",
-"sessions": 0,
-"hours": 0.0,
-"topics": "",
-"units": ""
+"sessions": 3,
+"hours": 4.5,
+"topics": "Trigonometric Identities · Chapter 6: Series · Newton Triangular Expansion",
+"units": "Trigonometry · Series"
 },
 {
 "week": "2026-08-31",
@@ -282,10 +282,10 @@
 {
 "week": "2026-08-31",
 "subject": "maths",
-"sessions": 0,
-"hours": 0.0,
-"topics": "",
-"units": ""
+"sessions": 1,
+"hours": 1.5,
+"topics": "Algebraic identity",
+"units": "Series"
 },
 {
 "week": "2026-09-07",
@@ -306,10 +306,10 @@
 {
 "week": "2026-09-07",
 "subject": "maths",
-"sessions": 0,
-"hours": 0.0,
-"topics": "",
-"units": ""
+"sessions": 1,
+"hours": 1.5,
+"topics": "Review Midterm I",
+"units": "Review"
 },
 {
 "week": "2026-09-14",
@@ -330,10 +330,10 @@
 {
 "week": "2026-09-14",
 "subject": "maths",
-"sessions": 0,
-"hours": 0.0,
-"topics": "",
-"units": ""
+"sessions": 2,
+"hours": 3.0,
+"topics": "Review Midterm II · Sequence",
+"units": "Review · Series"
 },
 {
 "week": "2026-09-21",
@@ -354,10 +354,10 @@
 {
 "week": "2026-09-21",
 "subject": "maths",
-"sessions": 0,
-"hours": 0.0,
-"topics": "",
-"units": ""
+"sessions": 2,
+"hours": 3.0,
+"topics": "Review Midterm III · Bonus: Circle Equation",
+"units": "Review · Coordinate geometry"
 },
 {
 "week": "2026-09-28",
@@ -378,10 +378,10 @@
 {
 "week": "2026-09-28",
 "subject": "maths",
-"sessions": 0,
-"hours": 0.0,
-"topics": "",
-"units": ""
+"sessions": 2,
+"hours": 3.0,
+"topics": "Review IGCSE I · Review IGCSE II",
+"units": "Review"
 },
 {
 "week": "2026-10-05",
@@ -402,9 +402,249 @@
 {
 "week": "2026-10-05",
 "subject": "maths",
+"sessions": 2,
+"hours": 3.0,
+"topics": "Chapter 7: Differentiation I · Differentiation II",
+"units": "Differentiation"
+},
+{
+"week": "2026-10-12",
+"subject": "business",
 "sessions": 0,
 "hours": 0.0,
 "topics": "",
 "units": ""
+},
+{
+"week": "2026-10-12",
+"subject": "econ",
+"sessions": 2,
+"hours": 4.0,
+"topics": "Macroeconomic Aims · Fiscal Policy (Lesson)",
+"units": "Government and the macroeconomy"
+},
+{
+"week": "2026-10-12",
+"subject": "maths",
+"sessions": 2,
+"hours": 3.0,
+"topics": "Derivative and Chainrule · SAT Practice Test 5",
+"units": "Differentiation · SAT practice"
+},
+{
+"week": "2026-10-19",
+"subject": "business",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-10-19",
+"subject": "econ",
+"sessions": 2,
+"hours": 4.0,
+"topics": "Monetary Policy (Lesson) · Supply-side Policy",
+"units": "Government and the macroeconomy"
+},
+{
+"week": "2026-10-19",
+"subject": "maths",
+"sessions": 2,
+"hours": 3.0,
+"topics": "SAT Math · Derivative and Tangent Line",
+"units": "SAT practice · Differentiation"
+},
+{
+"week": "2026-10-26",
+"subject": "business",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-10-26",
+"subject": "econ",
+"sessions": 2,
+"hours": 4.0,
+"topics": "Fiscal Policy · Supply-side Policy (Lesson)",
+"units": "Government and the macroeconomy"
+},
+{
+"week": "2026-10-26",
+"subject": "maths",
+"sessions": 2,
+"hours": 3.0,
+"topics": "Ôn unit test transformations · Arc Length and Radian",
+"units": "Functions · Circular measure"
+},
+{
+"week": "2026-11-02",
+"subject": "business",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-11-02",
+"subject": "econ",
+"sessions": 2,
+"hours": 4.0,
+"topics": "EOT preparation (part 1) · EOT preparation (part 2)",
+"units": "Review"
+},
+{
+"week": "2026-11-02",
+"subject": "maths",
+"sessions": 2,
+"hours": 3.0,
+"topics": "Second Derivative · Further Differentiation (pt.1)",
+"units": "Differentiation"
+},
+{
+"week": "2026-11-09",
+"subject": "business",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-11-09",
+"subject": "econ",
+"sessions": 1,
+"hours": 2.0,
+"topics": "EOT preparation - essay (part 1)",
+"units": "Review"
+},
+{
+"week": "2026-11-09",
+"subject": "maths",
+"sessions": 2,
+"hours": 3.0,
+"topics": "Further Differentiation (pt.2) · Derivative Review",
+"units": "Differentiation"
+},
+{
+"week": "2026-11-16",
+"subject": "business",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-11-16",
+"subject": "econ",
+"sessions": 3,
+"hours": 5.5,
+"topics": "EOT preparation - essay (part 2) · Economic Growth · Unployment",
+"units": "Review · Government and the macroeconomy"
+},
+{
+"week": "2026-11-16",
+"subject": "maths",
+"sessions": 1,
+"hours": 1.5,
+"topics": "Derivative Review",
+"units": "Differentiation"
+},
+{
+"week": "2026-11-23",
+"subject": "business",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-11-23",
+"subject": "econ",
+"sessions": 2,
+"hours": 3.5,
+"topics": "Review Economics Growth + Unemployment · Inflation and Deflation",
+"units": "Government and the macroeconomy"
+},
+{
+"week": "2026-11-23",
+"subject": "maths",
+"sessions": 2,
+"hours": 3.0,
+"topics": "New chapter: Max/Min Problem · Motivation for integral / anti-derivative",
+"units": "Differentiation · Integration"
+},
+{
+"week": "2026-11-30",
+"subject": "business",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-11-30",
+"subject": "econ",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-11-30",
+"subject": "maths",
+"sessions": 1,
+"hours": 1.5,
+"topics": "New chapter: Integration",
+"units": "Integration"
+},
+{
+"week": "2026-12-07",
+"subject": "business",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-12-07",
+"subject": "econ",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-12-07",
+"subject": "maths",
+"sessions": 2,
+"hours": 3.0,
+"topics": "Anti-derivative general formula · Definite Integration (pt.1)",
+"units": "Integration"
+},
+{
+"week": "2026-12-14",
+"subject": "business",
+"sessions": 0,
+"hours": 0.0,
+"topics": "",
+"units": ""
+},
+{
+"week": "2026-12-14",
+"subject": "econ",
+"sessions": 1,
+"hours": 2.0,
+"topics": "Economics Development",
+"units": "Economic development"
+},
+{
+"week": "2026-12-14",
+"subject": "maths",
+"sessions": 2,
+"hours": 3.0,
+"topics": "Definite Integration (pt.2) · Area from Integrals",
+"units": "Integration"
 }
 ]

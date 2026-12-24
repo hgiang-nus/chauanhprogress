@@ -20,86 +20,146 @@
 {
 "exam": "maths_p1",
 "week": "2026-07-06",
-"coverage": 0.2533,
+"coverage": 0.235,
 "sessions": 2
 },
 {
 "exam": "maths_p1",
 "week": "2026-07-13",
-"coverage": 0.2533,
+"coverage": 0.235,
 "sessions": 0
 },
 {
 "exam": "maths_p1",
 "week": "2026-07-20",
-"coverage": 0.29,
+"coverage": 0.2625,
 "sessions": 4
 },
 {
 "exam": "maths_p1",
 "week": "2026-07-27",
-"coverage": 0.4025,
+"coverage": 0.3285,
 "sessions": 2
 },
 {
 "exam": "maths_p1",
 "week": "2026-08-03",
-"coverage": 0.435,
+"coverage": 0.3545,
 "sessions": 1
 },
 {
 "exam": "maths_p1",
 "week": "2026-08-10",
-"coverage": 0.4675,
+"coverage": 0.3805,
 "sessions": 1
 },
 {
 "exam": "maths_p1",
 "week": "2026-08-17",
-"coverage": 0.5,
+"coverage": 0.4065,
 "sessions": 1
 },
 {
 "exam": "maths_p1",
 "week": "2026-08-24",
-"coverage": 0.5,
-"sessions": 0
+"coverage": 0.47,
+"sessions": 3
 },
 {
 "exam": "maths_p1",
 "week": "2026-08-31",
-"coverage": 0.5,
-"sessions": 0
+"coverage": 0.4888,
+"sessions": 1
 },
 {
 "exam": "maths_p1",
 "week": "2026-09-07",
-"coverage": 0.5,
-"sessions": 0
+"coverage": 0.4888,
+"sessions": 1
 },
 {
 "exam": "maths_p1",
 "week": "2026-09-14",
-"coverage": 0.5,
-"sessions": 0
+"coverage": 0.5075,
+"sessions": 2
 },
 {
 "exam": "maths_p1",
 "week": "2026-09-21",
-"coverage": 0.5,
-"sessions": 0
+"coverage": 0.535,
+"sessions": 2
 },
 {
 "exam": "maths_p1",
 "week": "2026-09-28",
-"coverage": 0.5,
-"sessions": 0
+"coverage": 0.535,
+"sessions": 2
 },
 {
 "exam": "maths_p1",
 "week": "2026-10-05",
-"coverage": 0.5,
-"sessions": 0
+"coverage": 0.585,
+"sessions": 2
+},
+{
+"exam": "maths_p1",
+"week": "2026-10-12",
+"coverage": 0.61,
+"sessions": 2
+},
+{
+"exam": "maths_p1",
+"week": "2026-10-19",
+"coverage": 0.635,
+"sessions": 2
+},
+{
+"exam": "maths_p1",
+"week": "2026-10-26",
+"coverage": 0.675,
+"sessions": 2
+},
+{
+"exam": "maths_p1",
+"week": "2026-11-02",
+"coverage": 0.725,
+"sessions": 2
+},
+{
+"exam": "maths_p1",
+"week": "2026-11-09",
+"coverage": 0.75,
+"sessions": 2
+},
+{
+"exam": "maths_p1",
+"week": "2026-11-16",
+"coverage": 0.75,
+"sessions": 1
+},
+{
+"exam": "maths_p1",
+"week": "2026-11-23",
+"coverage": 0.8017,
+"sessions": 2
+},
+{
+"exam": "maths_p1",
+"week": "2026-11-30",
+"coverage": 0.8283,
+"sessions": 1
+},
+{
+"exam": "maths_p1",
+"week": "2026-12-07",
+"coverage": 0.8817,
+"sessions": 2
+},
+{
+"exam": "maths_p1",
+"week": "2026-12-14",
+"coverage": 0.935,
+"sessions": 2
 },
 {
 "exam": "econ_igcse",
@@ -170,38 +230,98 @@
 {
 "exam": "econ_igcse",
 "week": "2026-08-31",
-"coverage": 0.4075,
+"coverage": 0.413,
 "sessions": 3
 },
 {
 "exam": "econ_igcse",
 "week": "2026-09-07",
-"coverage": 0.4625,
+"coverage": 0.479,
 "sessions": 2
 },
 {
 "exam": "econ_igcse",
 "week": "2026-09-14",
-"coverage": 0.49,
+"coverage": 0.512,
 "sessions": 2
 },
 {
 "exam": "econ_igcse",
 "week": "2026-09-21",
-"coverage": 0.5175,
+"coverage": 0.545,
 "sessions": 3
 },
 {
 "exam": "econ_igcse",
 "week": "2026-09-28",
-"coverage": 0.5175,
+"coverage": 0.545,
 "sessions": 2
 },
 {
 "exam": "econ_igcse",
 "week": "2026-10-05",
-"coverage": 0.5725,
+"coverage": 0.585,
 "sessions": 2
+},
+{
+"exam": "econ_igcse",
+"week": "2026-10-12",
+"coverage": 0.625,
+"sessions": 2
+},
+{
+"exam": "econ_igcse",
+"week": "2026-10-19",
+"coverage": 0.665,
+"sessions": 2
+},
+{
+"exam": "econ_igcse",
+"week": "2026-10-26",
+"coverage": 0.705,
+"sessions": 2
+},
+{
+"exam": "econ_igcse",
+"week": "2026-11-02",
+"coverage": 0.705,
+"sessions": 2
+},
+{
+"exam": "econ_igcse",
+"week": "2026-11-09",
+"coverage": 0.705,
+"sessions": 1
+},
+{
+"exam": "econ_igcse",
+"week": "2026-11-16",
+"coverage": 0.745,
+"sessions": 3
+},
+{
+"exam": "econ_igcse",
+"week": "2026-11-23",
+"coverage": 0.765,
+"sessions": 2
+},
+{
+"exam": "econ_igcse",
+"week": "2026-11-30",
+"coverage": 0.765,
+"sessions": 0
+},
+{
+"exam": "econ_igcse",
+"week": "2026-12-07",
+"coverage": 0.765,
+"sessions": 0
+},
+{
+"exam": "econ_igcse",
+"week": "2026-12-14",
+"coverage": 0.7875,
+"sessions": 1
 },
 {
 "exam": "business_igcse",
@@ -302,6 +422,66 @@
 {
 "exam": "business_igcse",
 "week": "2026-10-05",
+"coverage": 0.0,
+"sessions": 0
+},
+{
+"exam": "business_igcse",
+"week": "2026-10-12",
+"coverage": 0.0,
+"sessions": 0
+},
+{
+"exam": "business_igcse",
+"week": "2026-10-19",
+"coverage": 0.0,
+"sessions": 0
+},
+{
+"exam": "business_igcse",
+"week": "2026-10-26",
+"coverage": 0.0,
+"sessions": 0
+},
+{
+"exam": "business_igcse",
+"week": "2026-11-02",
+"coverage": 0.0,
+"sessions": 0
+},
+{
+"exam": "business_igcse",
+"week": "2026-11-09",
+"coverage": 0.0,
+"sessions": 0
+},
+{
+"exam": "business_igcse",
+"week": "2026-11-16",
+"coverage": 0.0,
+"sessions": 0
+},
+{
+"exam": "business_igcse",
+"week": "2026-11-23",
+"coverage": 0.0,
+"sessions": 0
+},
+{
+"exam": "business_igcse",
+"week": "2026-11-30",
+"coverage": 0.0,
+"sessions": 0
+},
+{
+"exam": "business_igcse",
+"week": "2026-12-07",
+"coverage": 0.0,
+"sessions": 0
+},
+{
+"exam": "business_igcse",
+"week": "2026-12-14",
 "coverage": 0.0,
 "sessions": 0
 },
@@ -326,85 +506,145 @@
 {
 "exam": "sat_math",
 "week": "2026-07-06",
-"coverage": 0.51,
+"coverage": 0.47,
 "sessions": 2
 },
 {
 "exam": "sat_math",
 "week": "2026-07-13",
-"coverage": 0.51,
+"coverage": 0.47,
 "sessions": 0
 },
 {
 "exam": "sat_math",
 "week": "2026-07-20",
-"coverage": 0.59,
+"coverage": 0.53,
 "sessions": 4
 },
 {
 "exam": "sat_math",
 "week": "2026-07-27",
-"coverage": 0.6275,
+"coverage": 0.551,
 "sessions": 2
 },
 {
 "exam": "sat_math",
 "week": "2026-08-03",
-"coverage": 0.635,
+"coverage": 0.557,
 "sessions": 1
 },
 {
 "exam": "sat_math",
 "week": "2026-08-10",
-"coverage": 0.6425,
+"coverage": 0.563,
 "sessions": 1
 },
 {
 "exam": "sat_math",
 "week": "2026-08-17",
-"coverage": 0.65,
+"coverage": 0.569,
 "sessions": 1
 },
 {
 "exam": "sat_math",
 "week": "2026-08-24",
-"coverage": 0.65,
-"sessions": 0
+"coverage": 0.575,
+"sessions": 3
 },
 {
 "exam": "sat_math",
 "week": "2026-08-31",
-"coverage": 0.65,
-"sessions": 0
+"coverage": 0.575,
+"sessions": 1
 },
 {
 "exam": "sat_math",
 "week": "2026-09-07",
-"coverage": 0.65,
-"sessions": 0
+"coverage": 0.575,
+"sessions": 1
 },
 {
 "exam": "sat_math",
 "week": "2026-09-14",
-"coverage": 0.65,
-"sessions": 0
+"coverage": 0.575,
+"sessions": 2
 },
 {
 "exam": "sat_math",
 "week": "2026-09-21",
-"coverage": 0.65,
-"sessions": 0
+"coverage": 0.635,
+"sessions": 2
 },
 {
 "exam": "sat_math",
 "week": "2026-09-28",
-"coverage": 0.65,
-"sessions": 0
+"coverage": 0.635,
+"sessions": 2
 },
 {
 "exam": "sat_math",
 "week": "2026-10-05",
+"coverage": 0.635,
+"sessions": 2
+},
+{
+"exam": "sat_math",
+"week": "2026-10-12",
+"coverage": 0.635,
+"sessions": 2
+},
+{
+"exam": "sat_math",
+"week": "2026-10-19",
+"coverage": 0.635,
+"sessions": 2
+},
+{
+"exam": "sat_math",
+"week": "2026-10-26",
 "coverage": 0.65,
-"sessions": 0
+"sessions": 2
+},
+{
+"exam": "sat_math",
+"week": "2026-11-02",
+"coverage": 0.65,
+"sessions": 2
+},
+{
+"exam": "sat_math",
+"week": "2026-11-09",
+"coverage": 0.65,
+"sessions": 2
+},
+{
+"exam": "sat_math",
+"week": "2026-11-16",
+"coverage": 0.65,
+"sessions": 1
+},
+{
+"exam": "sat_math",
+"week": "2026-11-23",
+"coverage": 0.65,
+"sessions": 2
+},
+{
+"exam": "sat_math",
+"week": "2026-11-30",
+"coverage": 0.65,
+"sessions": 1
+},
+{
+"exam": "sat_math",
+"week": "2026-12-07",
+"coverage": 0.65,
+"sessions": 2
+},
+{
+"exam": "sat_math",
+"week": "2026-12-14",
+"coverage": 0.65,
+"sessions": 2
 }
 ]

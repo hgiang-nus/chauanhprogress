@@ -15,6 +15,13 @@
      "algebra",
      "intersection",
      "inequalit"
+    ],
+    "subtopics_en": [
+     "Completing the square & vertex form",
+     "Discriminant b²−4ac",
+     "Solving quadratics & quadratic inequalities",
+     "Simultaneous equations (one linear, one quadratic)",
+     "Disguised quadratics (e.g. in x², √x)"
     ]
    },
    {
@@ -30,7 +37,15 @@
      "range",
      "one-to-one",
      "many-to-one",
-     "many-to-1"
+     "many-to-1",
+     "transformation"
+    ],
+    "subtopics_en": [
+     "Domain & range",
+     "One-one functions",
+     "Inverse functions f⁻¹",
+     "Composite functions fg(x)",
+     "Graph transformations (translate, reflect, stretch)"
     ]
    },
    {
@@ -46,6 +61,13 @@
      "coordinate",
      "circle",
      "linear function"
+    ],
+    "subtopics_en": [
+     "Distance & midpoint",
+     "Gradient; parallel & perpendicular lines",
+     "Equation of a straight line",
+     "Equation of a circle",
+     "Line–circle & circle geometry problems"
     ]
    },
    {
@@ -56,7 +78,13 @@
     "keywords": [
      "circular measure",
      "radian",
-     "circular"
+     "circular",
+     "arc length"
+    ],
+    "subtopics_en": [
+     "Radians ↔ degrees",
+     "Arc length s = rθ",
+     "Sector area ½r²θ; segments & composite shapes"
     ]
    },
    {
@@ -71,6 +99,13 @@
      "trigonometry",
      "period and amplitude",
      "amplitude"
+    ],
+    "subtopics_en": [
+     "Graphs of sin, cos, tan; amplitude & period",
+     "Exact values & general angles (CAST)",
+     "Identities tanθ = sinθ/cosθ, sin²θ+cos²θ = 1",
+     "Solving trig equations in an interval",
+     "Inverse trig & transformed trig functions"
     ]
    },
    {
@@ -82,7 +117,16 @@
      "series",
      "binomial",
      "arithmetic progression",
-     "geometric progression"
+     "geometric progression",
+     "sequence",
+     "expansion",
+     "algebraic identity"
+    ],
+    "subtopics_en": [
+     "Binomial expansion (a+b)ⁿ, nCr & Pascal",
+     "Arithmetic progressions",
+     "Geometric progressions",
+     "Sum to infinity & convergence"
     ]
    },
    {
@@ -94,7 +138,17 @@
      "differentiat",
      "derivative",
      "tangent",
-     "stationary"
+     "stationary",
+     "chain",
+     "max/min",
+     "max-min"
+    ],
+    "subtopics_en": [
+     "Derivative of xⁿ; gradient of a curve",
+     "Chain rule for (ax+b)ⁿ",
+     "Tangents & normals",
+     "Increasing/decreasing; rates of change",
+     "Stationary points & second derivative (max/min problems)"
     ]
    },
    {
@@ -104,7 +158,17 @@
     "weight": 20,
     "keywords": [
      "integrat",
-     "area under"
+     "area under",
+     "integral",
+     "anti-derivative",
+     "antiderivative"
+    ],
+    "subtopics_en": [
+     "Integration as reverse of differentiation; + c",
+     "Integrating (ax+b)ⁿ",
+     "Definite integrals",
+     "Area under a curve & between curves",
+     "Volumes of revolution"
     ]
    }
   ],
@@ -155,7 +219,63 @@
    ],
    "exam_dates": []
   },
-  "exam_dates": []
+  "exam_dates": [],
+  "subtopics_covered": {
+   "P1.1": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "P1.2": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "P1.3": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "P1.4": [
+    true,
+    true,
+    true
+   ],
+   "P1.5": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "P1.6": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "P1.7": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "P1.8": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  "_subtopics_note": "subtopics_covered is ticked by hand from the lesson titles in Payment_Maths.xlsx (Pure 1 syllabus 1.1–1.8). Update when a new subtopic is taught."
  },
  "econ": {
   "exam": "Cambridge IGCSE Economics 0455 — Paper 1 MCQ (30 marks, 30%) + Paper 2 Structured (90 marks, 70%)",
@@ -233,7 +353,8 @@
      "labour",
      "firms",
      "section 3",
-     "microeconomics"
+     "microeconomics",
+     "firm"
     ]
    },
    {
@@ -259,7 +380,11 @@
      "supply-side",
      "inflation",
      "unemployment",
-     "economic growth"
+     "economic growth",
+     "macroeconomic aims",
+     "ployment",
+     "deflation",
+     "policy"
     ]
    },
    {
@@ -277,7 +402,9 @@
      "living standard",
      "poverty",
      "population",
-     "development"
+     "development",
+     "economics development",
+     "living standards"
     ]
    },
    {
@@ -326,25 +453,25 @@
     true,
     true,
     true,
-    false,
+    true,
     false,
     false
    ],
    "4": [
     true,
     true,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
    ],
    "5": [
     false,
     false,
     false,
-    false
+    true
    ],
    "6": [
     false,

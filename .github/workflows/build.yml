@@ -1,14 +1,18 @@
-name: Rebuild dashboard data
+name: Sync logs and rebuild dashboard data
 
 on:
   push:
-    paths: ["logs/**", "build.py", "sources.json", "curriculum_map.json", "observations.json"]
+    paths: ["logs/**", "build.py", "sync_logs.py", "sources.json", "curriculum_map.json", "observations.json", "drive_index.json"]
   schedule:
-    - cron: "0 0 * * 1"   # Monday 08:00 Asia/Singapore
+    - cron: "0 15 * * *"   # daily, 22:00 Vietnam time (UTC+7): picks up what the tutors logged after class
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -19,11 +23,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install openpyxl
+      - name: Pull the live class logs from Google Drive
+        run: python3 sync_logs.py
       - run: python3 build.py
-      - name: Commit generated data
+      - name: Commit logs and generated data
         run: |
           git config user.name "dashboard-bot"
           git config user.email "dashboard-bot@users.noreply.github.com"
-          git add docs/data
-          git diff --cached --quiet || git commit -m "Rebuild dashboard data"
+          git add logs docs/data
+          git diff --cached --quiet || git commit -m "Sync class logs and rebuild dashboard data"
           git push

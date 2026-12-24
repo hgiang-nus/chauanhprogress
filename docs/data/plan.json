@@ -15,10 +15,10 @@
 "subject": "maths",
 "planned_en": "Coordinate geometry, graphs & transformations; equations, inequalities & functions",
 "planned_vi": "Hình học toạ độ, đồ thị & phép biến hình; phương trình, bất phương trình & hàm số",
-"sessions": 4,
-"hours": 6.0,
-"actual_en": "Trigonometry",
-"actual_vi": "Lượng giác",
+"sessions": 7,
+"hours": 10.5,
+"actual_en": "Trigonometry · Series",
+"actual_vi": "Lượng giác · Dãy số & chuỗi",
 "verdict": "ahead"
 },
 {
@@ -26,22 +26,22 @@
 "subject": "maths",
 "planned_en": "Trigonometry: identities, equations & graphs; radian measure",
 "planned_vi": "Lượng giác: đồng nhất thức, phương trình & đồ thị; radian",
-"sessions": 0,
-"hours": 0,
-"actual_en": "No sessions logged",
-"actual_vi": "Chưa có buổi nào được ghi",
-"verdict": "unreported"
+"sessions": 6,
+"hours": 9.0,
+"actual_en": "Series · Coordinate geometry",
+"actual_vi": "Dãy số & chuỗi · Hình học toạ độ",
+"verdict": "ahead"
 },
 {
 "month": "2026-10",
 "subject": "maths",
 "planned_en": "Differentiation: rules & applications",
 "planned_vi": "Đạo hàm: quy tắc & ứng dụng",
-"sessions": 0,
-"hours": 0,
-"actual_en": "No sessions logged",
-"actual_vi": "Chưa có buổi nào được ghi",
-"verdict": "unreported"
+"sessions": 10,
+"hours": 15.0,
+"actual_en": "Differentiation · SAT practice · Functions · Circular measure",
+"actual_vi": "Đạo hàm · Luyện SAT · Hàm số · Số đo cung tròn (radian)",
+"verdict": "on_plan"
 },
 {
 "month": "2026-07",
@@ -81,8 +81,8 @@
 "subject": "econ",
 "planned_en": "Market failure: externalities, public & merit goods, information gaps",
 "planned_vi": "Thất bại thị trường: ngoại ứng, hàng hoá công & khuyến dụng, thiếu thông tin",
-"sessions": 4,
-"hours": 7.5,
+"sessions": 9,
+"hours": 17.5,
 "actual_en": "Government and the macroeconomy",
 "actual_vi": "Chính phủ và kinh tế vĩ mô",
 "verdict": "ahead"
